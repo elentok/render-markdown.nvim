@@ -47,6 +47,10 @@ local M = {}
 ---@type boolean
 M.initialized = false
 
+---@private
+---@type boolean
+M.core_initialized = false
+
 ---@type render.md.Config
 M.default = {
     -- Whether markdown should be rendered by default.
@@ -129,6 +133,19 @@ function M.setup(opts)
     M.initialized = true
     local config = M.resolve_config(opts or {})
     require('render-markdown.state').setup(config)
+    M.init_core()
+end
+
+function M.init_core()
+    if M.core_initialized then
+        return
+    end
+
+    M.core_initialized = true
+    require('render-markdown.core.colors').init()
+    require('render-markdown.core.command').init()
+    require('render-markdown.core.log').init()
+    require('render-markdown.core.manager').init()
 end
 
 ---@private
