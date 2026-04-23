@@ -3,4 +3,6 @@ if vim.g.loaded_render_markdown then
 end
 vim.g.loaded_render_markdown = true
 
-require('render-markdown').setup(vim.g.render_markdown_config)
+if not vim.g.lazy_load_render_markdown then
+    require('render-markdown').setup(vim.g.render_markdown_config)
+end

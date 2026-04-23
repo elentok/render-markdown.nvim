@@ -4,8 +4,8 @@ Plugin to improve viewing Markdown files in Neovim
 
 <!-- panvimdoc-ignore-start -->
 
-| Screenshot | Video     |
-| ---------- | --------- |
+| Screenshot                                                                                  | Video                                                                                       |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | ![Heading](https://github.com/user-attachments/assets/40655575-b091-4ab8-b830-38f8004d7746) | ![Heading](https://github.com/user-attachments/assets/03f629ea-f6da-4f05-a035-827fd944e8be) |
 | ![Table](https://github.com/user-attachments/assets/7d021918-e89c-4b7d-b33a-869390f9a826)   | ![Table](https://github.com/user-attachments/assets/fdbcfbfa-5f9e-49b7-8c19-f7e837979a7a)   |
 | ![Quote](https://github.com/user-attachments/assets/822ae62c-bc0f-40a7-b8bb-fb3a885a95f9)   | ![Quote](https://github.com/user-attachments/assets/aa002ac7-b30f-4079-bba9-505160a4ad78)   |
@@ -41,7 +41,9 @@ Plugin to improve viewing Markdown files in Neovim
   - Org indent mode [^1]: per level padding
 
 [^1]: Requires neovim >= `0.10.0`
+
 [^2]: Requires icon provider, `mini.icons` or `nvim-web-devicons`
+
 [^3]: Requires `latex` parser and `pylatexenc`
 
 # Requirements
@@ -117,6 +119,34 @@ use({
     end,
 })
 ```
+
+## Lazy loading
+
+By default, render-markdown's `plugin/render-markdown.lua` automatically calls `setup()`
+to set up the plugin for you. To skip this and lazy load the plugin instead, for example
+when first opening a markdown file:
+
+1. Set `vim.g.lazy_load_render_markdown` to `true` before the plugin loads
+2. Call the `setup()` function from a `FileType` autocommand:
+
+   ```lua
+   local loaded = false
+   local function load_render_markdown()
+     if loaded then
+       return
+     end
+     loaded = true
+
+     require('render-markdown').setup({
+       -- ...
+     })
+   end
+
+   vim.api.nvim_create_autocmd("FileType", {
+     pattern = { "markdown", "vimwiki" },
+     callback = load_render_markdown,
+   })
+   ```
 
 # Commands
 
